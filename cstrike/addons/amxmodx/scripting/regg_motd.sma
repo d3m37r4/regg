@@ -81,7 +81,7 @@ showMotd(const winner, const looser) {
 getTeamClassname(const id, buffer[], const len) {
 	switch (rg_get_user_team(id)) {
 		case TEAM_TERRORIST: return copy(buffer, len, "tt");
-		case TEAM_CT: return copy(buffer, len, "сt");
+		case TEAM_CT: return copy(buffer, len, "ct");
 	}
 	return 0;
 }
