@@ -91,7 +91,7 @@ registerCvars() {
     bind_pcvar_num(create_cvar(
         "regg_refill_on_kill", "1",
         .has_min = true,
-        .min_val = 1.0,
+        .min_val = 0.0,
         .has_max = true,
         .max_val = 1.0
     ), Config[CfgRefillOnKill]);
