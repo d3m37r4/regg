@@ -41,6 +41,7 @@ enum _:informerDisplay {
 };
 
 new informerBitSum;
+new leaderBitSum;
 
 new informerTplKeys[informerDisplay][] = {
 	"<weapon>",
@@ -156,7 +157,7 @@ public Show_HudLeader(const id) <enabled> {
 	formatex(message, charsmax(message), "%L", LANG_PLAYER, "REGG_LEADER");
 	
 	for(new i ;  i < informerDisplay ; ++i) {
-		if(informerBitSum & (1 << i)) {
+		if(leaderBitSum & (1 << i)) {
 			switch(i) {
 				case INF_TPL_SAMELEVEL: {
 					if(!playersnum || playersnum == 1 || mode == ReGG_ModeTeam)
@@ -417,13 +418,13 @@ registerCvars() {
 		.has_max = true, .max_val = 1.0
 	), ShowLeader);
 
-	if(ShowInformer) {
-		new informerText[312];
-		formatex(informerText, charsmax(informerText), "%L", LANG_SERVER, "REGG_LEADER");
+	if(ShowLeader) {
+		new leaderText[312];
+		formatex(leaderText, charsmax(leaderText), "%L", LANG_SERVER, "REGG_LEADER");
 
 		for(new i ; i < informerDisplay ; ++i)
-			if(contain(informerText, informerTplKeys[i]) != -1)
-				informerBitSum |= (1 << i);
+			if(contain(leaderText, informerTplKeys[i]) != -1)
+				leaderBitSum |= (1 << i);
 	}
 
 	bind_pcvar_string(create_cvar(
