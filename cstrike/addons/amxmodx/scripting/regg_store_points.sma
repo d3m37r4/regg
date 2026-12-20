@@ -58,8 +58,8 @@ public ReGG_PlayerJoinPost(const id) <enabled> {
 
 	if(mode == ReGG_ModeSingle || mode == ReGG_ModeFFA) {
 		TrieGetArray(Store, auth, store, sizeof store);
-		ReGG_SetPoints(id, store[StorePoints], ReGG_ChangetType:ReGG_ChangeTypeSet, false);
-		ReGG_SetLevel(id, store[StoreLevel], ReGG_ChangetType:ReGG_ChangeTypeSet, false);
+		ReGG_SetPoints(id, store[StorePoints], ReGG_ChangeType:ReGG_ChangeTypeSet, false);
+		ReGG_SetLevel(id, store[StoreLevel], ReGG_ChangeType:ReGG_ChangeTypeSet, false);
 	}
 	return;
 }
